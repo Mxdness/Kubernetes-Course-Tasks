@@ -1,0 +1,19 @@
+namespace: webapp-stack
+
+api:
+  replicas: 2
+  image: webapp-api:task3
+  imagePullPolicy: IfNotPresent
+
+mysql:
+  write:
+    replicas: 1
+    image: webapp-mysql:task3
+  read:
+    replicas: 2
+    image: webapp-mysql:task3
+
+storage:
+  size: 2Gi
+  hostPath: /data/webapp-mysql
+  node: minikube-m02
