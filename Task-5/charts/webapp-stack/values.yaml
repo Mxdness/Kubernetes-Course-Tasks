@@ -1,0 +1,40 @@
+app:
+  replicaCount: 2
+  image:
+    repository: webapp-api
+    tag: task5
+    pullPolicy: IfNotPresent
+  readinessPath: /ready
+  pdb:
+    minAvailable: 1
+  title: "hello in MLOPS MENA COMMUNITY"
+  environment: dev
+
+mysql:
+  write:
+    replicaCount: 1
+    image:
+      repository: webapp-mysql
+      tag: task3
+  read:
+    replicaCount: 2
+    image:
+      repository: webapp-mysql
+      tag: task3
+  imagePullPolicy: IfNotPresent
+  # Course credentials only. Keep these consistent with the existing MySQL data.
+  auth:
+    database: webapp
+    username: webapp
+    password: webapp123
+    rootPassword: rootpass123
+    replicationUser: repl
+    replicationPassword: repl123
+
+storage:
+  pv:
+    size: 2Gi
+    hostPath: /data/webapp-mysql
+    node: minikube-m02
+  pvc:
+    size: 2Gi
